@@ -1,0 +1,350 @@
+model,task_index,task_id,function_name,status,passed,eval_rate_tok_sec,eval_count,eval_duration_sec,prompt_eval_rate_tok_sec,prompt_eval_count,prompt_eval_duration_sec,total_duration_sec,rss_gib,generated_code
+qwen2.5-coder:1.5b-instruct-q8_0,0,11,remove_Occ,PASS,1,27.62,57,2.064,266.81,99,0.371,2.44,2.418,"def remove_Occ(s, c):
+    # Remove the first occurrence of c
+    s = s.replace(c, '', 1)
+    # Remove the last occurrence of c
+    s = s.replace(c, '', -1)
+    return s"
+qwen2.5-coder:1.5b-instruct-q8_0,1,12,sort_matrix,PASS,1,27.42,31,1.131,335.88,98,0.292,1.429,2.422,"def sort_matrix(matrix):
+    # Sort the matrix based on the sum of its rows
+    return sorted(matrix, key=sum)"
+qwen2.5-coder:1.5b-instruct-q8_0,2,14,find_Volume,PASS,1,27.06,32,1.183,352.57,94,0.267,1.455,2.426,"def find_Volume(base_length, base_width, height):
+    return 0.5 * base_length * base_width * height"
+qwen2.5-coder:1.5b-instruct-q8_0,3,16,text_lowercase_underscore,PASS,1,27.39,25,0.913,292.4,107,0.366,1.284,2.429,"def text_lowercase_underscore(text):
+    return '_' in text and text.replace('_', '').islower()"
+qwen2.5-coder:1.5b-instruct-q8_0,4,17,square_perimeter,PASS,1,28.3,20,0.707,344.31,98,0.285,0.996,2.433,"def square_perimeter(side_length):
+    return 4 * side_length"
+qwen2.5-coder:1.5b-instruct-q8_0,5,18,remove_dirty_chars,PASS,1,27.48,33,1.201,335.55,99,0.295,1.501,2.436,"def remove_dirty_chars(str1, str2):
+    return ''.join([char for char in str1 if char not in str2])"
+qwen2.5-coder:1.5b-instruct-q8_0,6,19,test_duplicate,PASS,1,29.67,84,2.831,322.35,95,0.295,3.131,2.44,"def test_duplicate(arr):
+    """"""
+    Check if the given array contains any duplicate elements.
+
+    Args:
+    arr (list): A list of integers.
+
+    Returns:
+    bool: True if there are duplicate elements, False otherwise.
+    """"""
+    seen = set()
+    for num in arr:
+        if num in seen:
+            return True
+        seen.add(num)
+    return False"
+qwen2.5-coder:1.5b-instruct-q8_0,7,20,is_woodall,FAIL (Assertion/Syntax),0,29.22,149,5.099,358.72,98,0.273,5.379,2.444,"def is_woodall(n):
+    """"""
+    Check if the given number is a Woodall number.
+    
+    A Woodall number is a number of the form 2^p - 1 for some integer p.
+    
+    Args:
+    n (int): The number to check.
+    
+    Returns:
+    bool: True if n is a Woodall number, False otherwise.
+    """"""
+    if n <= 0:
+        return False
+    
+    # Check if n is of the form 2^p - 1
+    p = 0
+    while 2**p - 1 < n:
+        p += 1
+    
+    return 2**p - 1 == n"
+qwen2.5-coder:1.5b-instruct-q8_0,8,56,check,PASS,1,27.58,27,0.979,329.52,95,0.288,1.275,2.451,"def check(n):
+    return n == 2 * int(str(n)[::-1]) - 1"
+qwen2.5-coder:1.5b-instruct-q8_0,9,57,find_Max_Num,PASS,1,30.3,79,2.607,345.14,101,0.293,2.905,2.454,"def find_Max_Num(digits):
+    # Convert the list of digits into a string
+    digits_str = ''.join(map(str, digits))
+    # Sort the string in descending order
+    sorted_str = ''.join(sorted(digits_str, reverse=True))
+    # Convert the sorted string back into an integer
+    max_num = int(sorted_str)
+    return max_num"
+qwen2.5-coder:1.5b-instruct-q8_0,10,58,opposite_Signs,PASS,1,27.73,25,0.902,359.42,102,0.284,1.192,2.459,"def opposite_Signs(a, b):
+    return (a * b) < 0"
+qwen2.5-coder:1.5b-instruct-q8_0,11,59,is_octagonal,FAIL (Assertion/Syntax),0,30.2,114,3.774,312.32,92,0.295,4.074,2.463,"def is_octagonal(n):
+    """"""
+    Check if a given number is an octagonal number.
+    
+    Args:
+    n (int): The number to check.
+    
+    Returns:
+    bool: True if n is an octagonal number, False otherwise.
+    """"""
+    # The formula for the nth octagonal number is 3n^2 - 2n
+    # We need to check if n satisfies this formula
+    return (8 * n**2 - 4 * n) % 7 == 0"
+qwen2.5-coder:1.5b-instruct-q8_0,12,61,count_Substrings,PASS,1,27.52,69,2.507,367.87,102,0.277,2.791,2.468,"def count_Substrings(s):
+    count = 0
+    for i in range(len(s)):
+        for j in range(i, len(s)):
+            if sum(int(digit) for digit in s[i:j+1]) == j - i + 1:
+                count += 1
+    return count"
+qwen2.5-coder:1.5b-instruct-q8_0,13,62,smallest_num,PASS,1,28.23,15,0.531,306.45,93,0.303,0.841,2.473,"def smallest_num(numbers):
+    return min(numbers)"
+qwen2.5-coder:1.5b-instruct-q8_0,14,63,max_difference,PASS,1,27.22,56,2.057,329.37,96,0.291,2.354,2.476,"def max_difference(pairs):
+    # Calculate the difference between the maximum and minimum values in each pair
+    differences = [max(pair) - min(pair) for pair in pairs]
+    # Return the maximum difference found
+    return max(differences)"
+qwen2.5-coder:1.5b-instruct-q8_0,15,64,subject_marks,PASS,1,27.06,27,0.998,310.75,96,0.309,1.313,2.48,"def subject_marks(subject_marks_list):
+    return sorted(subject_marks_list, key=lambda x: x[1])"
+qwen2.5-coder:1.5b-instruct-q8_0,16,65,recursive_list_sum,FAIL (Assertion/Syntax),0,27.12,38,1.401,290.63,95,0.327,1.733,2.484,"def recursive_list_sum(lst):
+    if not lst:
+        return 0
+    else:
+        return lst[0] + recursive_list_sum(lst[1:])"
+qwen2.5-coder:1.5b-instruct-q8_0,17,66,pos_count,PASS,1,27.38,25,0.913,361.72,94,0.26,1.179,2.487,"def pos_count(numbers):
+    return sum(1 for num in numbers if num > 0)"
+qwen2.5-coder:1.5b-instruct-q8_0,18,67,bell_number,FAIL (Assertion/Syntax),0,30.29,128,4.226,278.74,96,0.344,4.577,2.48,"def bell_number(n):
+    """"""
+    Calculate the nth Bell number.
+    
+    Args:
+    n (int): The order of the Bell number to calculate.
+    
+    Returns:
+    int: The nth Bell number.
+    """"""
+    if n == 0:
+        return 1
+    bell = [0] * (n + 1)
+    bell[0] = 1
+    for i in range(1, n + 1):
+        bell[i] = sum(bell[j - 1] for j in range(1, i + 1))
+    return bell[n]"
+qwen2.5-coder:1.5b-instruct-q8_0,19,68,is_Monotonic,PASS,1,29.18,69,2.364,326.59,101,0.309,2.681,2.486,"def is_Monotonic(arr):
+    increasing = decreasing = True
+    
+    for i in range(1, len(arr)):
+        if arr[i] > arr[i-1]:
+            decreasing = False
+        elif arr[i] < arr[i-1]:
+            increasing = False
+    
+    return increasing or decreasing"
+qwen2.5-coder:1.5b-instruct-q8_0,20,69,is_sublist,FAIL (Assertion/Syntax),0,27.98,23,0.822,320.12,96,0.3,1.128,2.491,"def is_sublist(main_list, sub_list):
+    return sub_list in main_list"
+qwen2.5-coder:1.5b-instruct-q8_0,21,70,get_equal,PASS,1,29.89,62,2.074,343.43,95,0.277,2.356,2.494,"def get_equal(tuples_list):
+    if not tuples_list:
+        return True  # An empty list is considered equal to all tuples of length 0
+    length = len(tuples_list[0])
+    return all(len(tup) == length for tup in tuples_list)"
+qwen2.5-coder:1.5b-instruct-q8_0,22,71,comb_sort,FAIL (Assertion/Syntax),0,30.82,104,3.375,363.61,89,0.245,3.625,2.498,"def comb_sort(arr):
+    gap = len(arr)
+    shrink_factor = 1.3
+    while gap > 1 or any(arr[i] > arr[i + 1] for i in range(len(arr) - 1)):
+        gap = int(gap / shrink_factor)
+        for i in range(len(arr) - gap):
+            if arr[i] > arr[i + gap]:
+                arr[i], arr[i + gap] = arr[i + gap], arr[i]"
+qwen2.5-coder:1.5b-instruct-q8_0,23,72,dif_Square,PASS,1,30.96,108,3.489,339.63,103,0.303,3.798,2.503,"def dif_Square(n):
+    """"""
+    Check if the given number n can be represented as the difference of two squares.
+    
+    Args:
+    n (int): The number to check.
+    
+    Returns:
+    bool: True if n can be represented as the difference of two squares, False otherwise.
+    """"""
+    # A number can be represented as the difference of two squares if and only if it is not of the form 4k+2
+    return n % 4 != 2"
+qwen2.5-coder:1.5b-instruct-q8_0,24,74,is_samepatterns,FAIL (Assertion/Syntax),0,30.85,114,3.696,341.05,97,0.284,3.988,2.509,"def is_samepatterns(patterns):
+    # Check if the patterns list is empty
+    if not patterns:
+        return True
+    
+    # Get the first pattern
+    first_pattern = patterns[0]
+    
+    # Iterate through the rest of the patterns
+    for pattern in patterns[1:]:
+        # Check if the current pattern is a subset of the first pattern
+        if not pattern.issubset(first_pattern):
+            return False
+    
+    # If all patterns are subsets of the first pattern, return True
+    return True"
+qwen2.5-coder:1.5b-instruct-q8_0,25,75,find_tuples,PASS,1,31.08,107,3.443,349.08,99,0.284,3.733,2.515,"def find_tuples(tuples_list, k):
+    """"""
+    Find tuples in the given list where all elements are divisible by k.
+
+    Args:
+    tuples_list (list of tuples): The list of tuples to search through.
+    k (int): The divisor to check divisibility against.
+
+    Returns:
+    list of tuples: A list containing tuples where all elements are divisible by k.
+    """"""
+    return [t for t in tuples_list if all(x % k == 0 for x in t)]"
+qwen2.5-coder:1.5b-instruct-q8_0,26,77,is_Diff,FAIL (Assertion/Syntax),0,27.82,22,0.791,338.55,97,0.287,1.084,2.513,"def is_Diff(n):
+    return n % 11 != 0"
+qwen2.5-coder:1.5b-instruct-q8_0,27,79,word_len,PASS,1,28.03,22,0.785,334.88,96,0.287,1.076,2.513,"def word_len(word):
+    return len(word) % 2 != 0"
+qwen2.5-coder:1.5b-instruct-q8_0,28,80,tetrahedral_number,PASS,1,28.11,33,1.174,346.2,95,0.274,1.454,2.516,"def tetrahedral_number(n):
+    return n * (n + 1) * (n + 2) // 6"
+qwen2.5-coder:1.5b-instruct-q8_0,29,82,volume_sphere,PASS,1,28.46,30,1.054,383.73,90,0.235,1.294,2.52,"import math
+
+def volume_sphere(radius):
+    return (4/3) * math.pi * (radius ** 3)"
+qwen2.5-coder:1.5b-instruct-q8_0,30,83,get_Char,FAIL (Assertion/Syntax),0,26.92,33,1.226,316.82,106,0.335,1.566,2.523,"def get_Char(s):
+    return chr((sum(ord(c) for c in s) % 26) + 97)"
+qwen2.5-coder:1.5b-instruct-q8_0,31,84,sequence,FAIL (Assertion/Syntax),0,28.17,75,2.663,320.94,93,0.29,2.958,2.527,"def sequence(n):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        a, b = 0, 1
+        for _ in range(2, n + 1):
+            a, b = b, a + b
+        return b"
+qwen2.5-coder:1.5b-instruct-q8_0,32,85,surfacearea_sphere,PASS,1,28.95,70,2.418,309.43,93,0.301,2.725,2.531,"import math
+
+def surfacearea_sphere(radius):
+    """"""
+    Calculate the surface area of a sphere given its radius.
+
+    Args:
+    radius (float): The radius of the sphere.
+
+    Returns:
+    float: The surface area of the sphere.
+    """"""
+    return 4 * math.pi * radius ** 2"
+qwen2.5-coder:1.5b-instruct-q8_0,33,86,centered_hexagonal_number,PASS,1,26.85,29,1.08,295.3,96,0.325,1.412,2.535,"def centered_hexagonal_number(n):
+    return 3 * n * (n - 1) + 1"
+qwen2.5-coder:1.5b-instruct-q8_0,34,87,merge_dictionaries_three,FAIL (Assertion/Syntax),0,27.14,34,1.253,292.16,95,0.325,1.584,2.539,"def merge_dictionaries_three(dict1, dict2, dict3):
+    return {**dict1, **dict2, **dict3}"
+qwen2.5-coder:1.5b-instruct-q8_0,35,88,freq_count,PASS,1,27.46,24,0.874,338.15,99,0.293,1.173,2.542,"def freq_count(lst):
+    return {item: lst.count(item) for item in lst}"
+qwen2.5-coder:1.5b-instruct-q8_0,36,89,closest_num,PASS,1,26.55,17,0.64,314.13,91,0.29,0.936,2.545,"def closest_num(n):
+    return n - 1"
+qwen2.5-coder:1.5b-instruct-q8_0,37,90,len_log,FAIL (Assertion/Syntax),0,26.84,15,0.559,203.8,92,0.451,1.016,2.548,"def len_log():
+    return len(""log"")"
+qwen2.5-coder:1.5b-instruct-q8_0,38,91,find_substring,PASS,1,26.13,39,1.493,236.34,102,0.432,1.93,2.551,"def find_substring(string_list, target_substring):
+    for string in string_list:
+        if target_substring in string:
+            return True
+    return False"
+qwen2.5-coder:1.5b-instruct-q8_0,39,92,is_undulating,FAIL (Assertion/Syntax),0,31.24,159,5.09,349.69,98,0.28,5.377,2.555,"def is_undulating(n):
+    """"""
+    Check if the given number is undulating.
+    
+    An undulating number is a number that alternates between two digits, starting with the first digit.
+    
+    Parameters:
+    n (int): The number to check.
+    
+    Returns:
+    bool: True if the number is undulating, False otherwise.
+    """"""
+    if n < 10:
+        return False
+    
+    # Convert the number to a string to easily access individual digits
+    num_str = str(n)
+    
+    # Check if the number alternates between two digits
+    for i in range(1, len(num_str)):
+        if num_str[i] != num_str[i-1]:
+            return False
+    
+    return True"
+qwen2.5-coder:1.5b-instruct-q8_0,40,93,power,PASS,1,28.53,17,0.596,371.92,94,0.253,0.856,2.562,"def power(a, b):
+    return a ** b"
+qwen2.5-coder:1.5b-instruct-q8_0,41,94,index_minimum,FAIL (Assertion/Syntax),0,27.76,62,2.233,352.71,102,0.289,2.527,2.562,"def index_minimum(tuples_list):
+    # Find the tuple with the smallest second value
+    min_tuple = min(tuples_list, key=lambda x: x[1])
+    # Return the index of the tuple with the smallest second value
+    return tuples_list.index(min_tuple)"
+qwen2.5-coder:1.5b-instruct-q8_0,42,95,Find_Min_Length,PASS,1,27.1,26,0.959,316.67,99,0.313,1.278,2.566,"def Find_Min_Length(list_of_lists):
+    return min(len(lst) for lst in list_of_lists)"
+qwen2.5-coder:1.5b-instruct-q8_0,43,96,divisor,PASS,1,27.59,47,1.703,309.13,95,0.307,2.016,2.569,"def divisor(n):
+    count = 0
+    for i in range(1, n + 1):
+        if n % i == 0:
+            count += 1
+    return count"
+qwen2.5-coder:1.5b-instruct-q8_0,44,97,frequency_lists,PASS,1,27.94,64,2.291,326.89,100,0.306,2.604,2.573,"def frequency_lists(list_of_lists):
+    frequency_dict = {}
+    for sublist in list_of_lists:
+        for item in sublist:
+            if item in frequency_dict:
+                frequency_dict[item] += 1
+            else:
+                frequency_dict[item] = 1
+    return frequency_dict"
+qwen2.5-coder:1.5b-instruct-q8_0,45,98,multiply_num,PASS,1,27.35,54,1.974,236.08,99,0.419,2.401,2.577,"def multiply_num(numbers):
+    if not numbers:
+        return 0  # Return 0 if the list is empty
+    product = 1
+    for num in numbers:
+        product *= num
+    return product / len(numbers)"
+qwen2.5-coder:1.5b-instruct-q8_0,46,99,decimal_to_binary,PASS,1,29.28,123,4.201,309.18,104,0.336,4.544,2.581,"def decimal_to_binary(decimal_number):
+    """"""
+    Convert a given decimal number to its binary equivalent, represented as a string with no leading zeros.
+    
+    Args:
+    decimal_number (int): The decimal number to convert.
+    
+    Returns:
+    str: The binary equivalent of the decimal number as a string.
+    """"""
+    if decimal_number == 0:
+        return ""0""
+    binary_number = """"
+    while decimal_number > 0:
+        binary_number = str(decimal_number % 2) + binary_number
+        decimal_number //= 2
+    return binary_number"
+qwen2.5-coder:1.5b-instruct-q8_0,47,100,next_smallest_palindrome,FAIL (Assertion/Syntax),0,29.62,221,7.46,333.11,104,0.312,7.779,2.587,"def next_smallest_palindrome(n):
+    """"""
+    Find the next smallest palindrome of a given integer.
+    
+    Args:
+    n (int): The input integer.
+    
+    Returns:
+    int: The next smallest palindrome.
+    """"""
+    # Convert the integer to a string to easily manipulate
+    str_n = str(n)
+    length = len(str_n)
+    
+    # Check if the number is already a palindrome
+    if str_n == str_n[::-1]:
+        # If it is, find the next number that is a palindrome
+        while True:
+            n += 1
+            str_n = str(n)
+            if str_n == str_n[::-1]:
+                return n
+    else:
+        # If it's not a palindrome, find the next palindrome by appending the reverse of the first half to the end
+        mid = length // 2
+        first_half = str_n[:mid]
+        reversed_first_half = first_half[::-1]
+        next_palindrome = int(first_half + reversed_first_half)
+        return next_palindrome"
+qwen2.5-coder:1.5b-instruct-q8_0,48,101,kth_element,PASS,1,29.98,82,2.735,339.67,100,0.294,3.037,2.596,"def kth_element(arr, k):
+    """"""
+    Find the kth element in the given array using 1-based indexing.
+
+    Parameters:
+    arr (list): The input array.
+    k (int): The 1-based index of the element to find.
+
+    Returns:
+    int: The kth element of the array.
+    """"""
+    return arr[k-1]"
+qwen2.5-coder:1.5b-instruct-q8_0,49,102,snake_to_camel,PASS,1,28.7,31,1.08,344.75,97,0.281,1.367,2.601,"def snake_to_camel(snake_str):
+    return ''.join(word.capitalize() or '_' for word in snake_str.split('_'))"

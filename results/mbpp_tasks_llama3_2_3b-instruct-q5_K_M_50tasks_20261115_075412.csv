@@ -1,0 +1,331 @@
+model,task_index,task_id,function_name,status,passed,eval_rate_tok_sec,eval_count,eval_duration_sec,prompt_eval_rate_tok_sec,prompt_eval_count,prompt_eval_duration_sec,total_duration_sec,rss_gib,generated_code
+llama3.2:3b-instruct-q5_K_M,0,11,remove_Occ,FAIL (Assertion/Syntax),0,21.18,35,1.653,102.53,95,0.927,2.583,3.394,"def remove_Occ(s, c):
+    s = s.replace(c, '', 1)
+    s = s[:-1]
+    return s"
+llama3.2:3b-instruct-q5_K_M,1,12,sort_matrix,PASS,1,20.73,23,1.11,102.75,94,0.915,2.035,3.408,"import numpy as np
+
+def sort_matrix(matrix):
+    return sorted(matrix, key=sum)"
+llama3.2:3b-instruct-q5_K_M,2,14,find_Volume,FAIL (Assertion/Syntax),0,19.64,33,1.68,106.3,90,0.847,2.537,3.42,"import math
+
+def find_Volume(base_area, height, length):
+    volume = base_area * height * length
+    return volume"
+llama3.2:3b-instruct-q5_K_M,3,16,text_lowercase_underscore,PASS,1,19.97,30,1.503,98.14,103,1.049,2.563,3.434,"def text_lowercase_underscore(s):
+    return '_' in s and all(c.islower() for c in s.split('_'))"
+llama3.2:3b-instruct-q5_K_M,4,17,square_perimeter,PASS,1,20.82,20,0.96,100.66,94,0.934,1.907,3.448,"def square_perimeter(side_length):
+    return 4 * side_length"
+llama3.2:3b-instruct-q5_K_M,5,18,remove_dirty_chars,PASS,1,20.53,32,1.559,101.86,95,0.933,2.501,3.46,"def remove_dirty_chars(s1, s2):
+    return ''.join(c for c in s1 if c not in s2)"
+llama3.2:3b-instruct-q5_K_M,6,19,test_duplicate,PASS,1,20.95,20,0.955,99.73,91,0.912,1.878,3.473,"def test_duplicate(arr):
+    return len(arr) != len(set(arr))"
+llama3.2:3b-instruct-q5_K_M,7,20,is_woodall,PASS,1,19.57,26,1.329,98.72,94,0.952,2.29,3.485,"def is_woodall(n):
+    s = str(n)
+    return s == s[::-1]"
+llama3.2:3b-instruct-q5_K_M,8,56,check,FAIL (Assertion/Syntax),0,20.4,25,1.225,95.89,91,0.949,2.186,3.498,"def check(n):
+    return str(n) == str(n)[::-1] + 1"
+llama3.2:3b-instruct-q5_K_M,9,57,find_Max_Num,PASS,1,20.51,75,3.657,101.98,97,0.951,4.617,3.511,"from itertools import permutations
+
+def find_Max_Num(digits):
+    max_num = float('-inf')
+    for r in range(1, len(digits) + 1):
+        for perm in permutations(digits, r):
+            num = int(''.join(map(str, perm)))
+            max_num = max(max_num, num)
+    return max_num"
+llama3.2:3b-instruct-q5_K_M,10,58,opposite_Signs,PASS,1,20.97,25,1.192,102.46,98,0.956,2.158,3.529,"def opposite_Signs(a, b):
+    return (a * b) < 0"
+llama3.2:3b-instruct-q5_K_M,11,59,is_octagonal,FAIL (Assertion/Syntax),0,20.31,32,1.575,106.98,88,0.823,2.407,3.542,"import math
+
+def is_octagonal(n):
+    return math.sqrt(8*n + 1) % 1 == 0"
+llama3.2:3b-instruct-q5_K_M,12,61,count_Substrings,PASS,1,20.62,69,3.347,100.55,98,0.975,4.332,3.555,"def count_Substrings(s):
+    count = 0
+    for i in range(len(s)):
+        total = 0
+        for j in range(i, len(s)):
+            total += int(s[j])
+            if total == j - i + 1:
+                count += 1
+    return count"
+llama3.2:3b-instruct-q5_K_M,13,62,smallest_num,PASS,1,21.42,15,0.7,106.98,89,0.832,1.546,3.573,"def smallest_num(lst):
+    return min(lst)"
+llama3.2:3b-instruct-q5_K_M,14,63,max_difference,FAIL (Assertion/Syntax),0,20.91,85,4.066,105.97,92,0.868,4.944,3.584,"def max_difference(pairs):
+    if len(pairs) < 2:
+        return 0
+
+    pairs.sort()
+    max_diff = pairs[-1][1] - pairs[0][1]
+
+    for i in range(1, len(pairs)):
+        max_diff = max(max_diff, pairs[i][1] - pairs[i-1][1])
+
+    return max_diff"
+llama3.2:3b-instruct-q5_K_M,15,64,subject_marks,PASS,1,20.5,27,1.317,102.41,92,0.898,2.229,3.603,"def subject_marks(tuples_list):
+    return sorted(tuples_list, key=lambda x: x[1])"
+llama3.2:3b-instruct-q5_K_M,16,65,recursive_list_sum,FAIL (Assertion/Syntax),0,21.24,83,3.908,102.92,91,0.884,4.802,3.616,"def recursive_list_sum(lst):
+    if not isinstance(lst, list):
+        return lst
+    else:
+        return recursive_list_sum(lst[0]) + recursive_list_sum(lst[1:])
+
+# Test the function
+print(recursive_list_sum([1, 2, [3, 4], [5, [6, 7]]]))  # Output: 28"
+llama3.2:3b-instruct-q5_K_M,17,66,pos_count,PASS,1,20.63,25,1.212,104.35,90,0.862,2.088,3.635,"def pos_count(lst):
+    return sum(1 for num in lst if num > 0)"
+llama3.2:3b-instruct-q5_K_M,18,67,bell_number,FAIL (Assertion/Syntax),0,21.02,139,6.614,103.02,92,0.893,7.518,3.648,"import math
+
+def bell_number(n):
+    if n == 0:
+        return 1
+    else:
+        bell = [0] * (n + 1)
+        bell[0] = 1
+        for i in range(1, n + 1):
+            sum = 0
+            for j in range(i):
+                sum += bell[j]
+            bell[i] = sum
+        return bell[n]
+
+def ways_to_partition(n):
+    return bell_number(n)
+
+# Test the function
+for i in range(10):
+    print(f""The number of ways to partition {i} is: {ways_to_partition(i)}"")"
+llama3.2:3b-instruct-q5_K_M,19,68,is_Monotonic,PASS,1,21.48,72,3.352,104.74,97,0.926,4.293,3.672,"def is_Monotonic(nums):
+    increasing = decreasing = True
+
+    for i in range(len(nums) - 1):
+        if nums[i] > nums[i + 1]:
+            increasing = False
+        if nums[i] < nums[i + 1]:
+            decreasing = False
+
+    return increasing or decreasing"
+llama3.2:3b-instruct-q5_K_M,20,69,is_sublist,FAIL (Assertion/Syntax),0,20.52,81,3.947,107.3,92,0.857,4.816,3.691,"def is_sublist(main_list, sub_list):
+    """"""
+    Checks if a sublist exists in a main list.
+
+    Args:
+        main_list (list): The main list to search in.
+        sub_list (list): The sublist to search for.
+
+    Returns:
+        bool: True if the sublist exists, False otherwise.
+    """"""
+    return sub_list in main_list"
+llama3.2:3b-instruct-q5_K_M,21,70,get_equal,FAIL (Assertion/Syntax),0,20.83,28,1.344,104.1,91,0.874,2.229,3.709,"def get_equal(*tuples):
+    return len(set(len(t) for t in tuples)) == 1"
+llama3.2:3b-instruct-q5_K_M,22,71,comb_sort,PASS,1,21.61,104,4.812,108.46,85,0.784,5.605,3.722,"def comb_sort(arr):
+    n = len(arr)
+    gap = n
+    swapped = True
+
+    while gap != 1 or swapped:
+        gap = max(1, int(gap / 1.3))
+        swapped = False
+
+        for i in range(n - gap):
+            j = i + gap
+            if arr[i] > arr[j]:
+                arr[i], arr[j] = arr[j], arr[i]
+                swapped = True
+
+    return arr"
+llama3.2:3b-instruct-q5_K_M,23,72,dif_Square,FAIL (Assertion/Syntax),0,21.2,76,3.585,103.15,99,0.96,4.559,3.743,"import math
+
+def dif_Square(n):
+    for i in range(1, int(math.sqrt(n)) + 1):
+        if (i * i - n) >= 0:
+            j = int(math.sqrt(i * i - n))
+            if j * j == i * i - n:
+                return True
+    return False"
+llama3.2:3b-instruct-q5_K_M,24,74,is_samepatterns,FAIL (Assertion/Syntax),0,20.43,130,6.364,105.13,93,0.885,7.261,3.762,"def is_samepatterns(patterns):
+    def is_valid(pattern, i, j):
+        if i == len(pattern) and j == len(patterns[0]):
+            return True
+        if i == len(pattern) or j == len(patterns[0]):
+            return False
+        if pattern[i] != patterns[0][j]:
+            return False
+        return is_valid(pattern, i+1, j+1) or is_valid(pattern, i, j+1)
+
+    for pattern in patterns:
+        if not is_valid(pattern, 0, 0):
+            return False
+    return True"
+llama3.2:3b-instruct-q5_K_M,25,75,find_tuples,PASS,1,20.5,111,5.415,101.4,95,0.937,6.368,3.786,"def find_tuples(tuples_list, k):
+    """"""
+    This function finds all tuples in the given list that have all elements divisible by k.
+
+    Args:
+        tuples_list (list): A list of tuples.
+        k (int): The divisor.
+
+    Returns:
+        list: A list of tuples where all elements are divisible by k.
+    """"""
+    result = []
+    for tup in tuples_list:
+        if all(i % k == 0 for i in tup):
+            result.append(tup)
+    return result"
+llama3.2:3b-instruct-q5_K_M,26,77,is_Diff,PASS,1,20.55,21,1.022,99.92,92,0.921,1.957,3.808,"def is_Diff(num):
+    return num % 11 == 0"
+llama3.2:3b-instruct-q5_K_M,27,79,word_len,PASS,1,20.62,22,1.067,101.37,92,0.908,1.985,3.82,"def word_len(word):
+    return len(word) % 2 != 0"
+llama3.2:3b-instruct-q5_K_M,28,80,tetrahedral_number,PASS,1,20.58,36,1.749,103.27,91,0.881,2.641,3.833,"import math
+
+def tetrahedral_number(n):
+    return n * (n + 1) * (n + 2) // 6"
+llama3.2:3b-instruct-q5_K_M,29,82,volume_sphere,PASS,1,20.41,71,3.478,98.58,86,0.872,4.364,3.846,"import math
+
+def volume_sphere(radius):
+    """"""
+    Calculate the volume of a sphere given its radius.
+
+    Args:
+        radius (float): The radius of the sphere.
+
+    Returns:
+        float: The volume of the sphere.
+    """"""
+    return (4/3) * math.pi * (radius ** 3)"
+llama3.2:3b-instruct-q5_K_M,30,83,get_Char,FAIL (Assertion/Syntax),0,20.49,35,1.708,94.37,101,1.07,2.79,3.863,"def get_Char(s):
+    total = sum(ord(c) for c in s)
+    return chr((total % 26) + 97)"
+llama3.2:3b-instruct-q5_K_M,31,84,sequence,FAIL (Assertion/Syntax),0,20.47,89,4.349,104.21,89,0.854,5.213,3.878,"def sequence(n):
+    if n <= 0:
+        return ""Input should be a positive integer""
+    elif n == 1:
+        return 0
+    elif n == 2:
+        return 1
+    else:
+        a, b = 0, 1
+        for _ in range(2, n):
+            a, b = b, a + b
+        return b"
+llama3.2:3b-instruct-q5_K_M,32,85,surfacearea_sphere,PASS,1,20.92,28,1.339,108.94,89,0.817,2.169,3.897,"import math
+
+def surfacearea_sphere(radius):
+    return 4 * math.pi * (radius ** 2)"
+llama3.2:3b-instruct-q5_K_M,33,86,centered_hexagonal_number,PASS,1,20.43,30,1.468,105.65,92,0.871,2.349,3.91,"import math
+
+def centered_hexagonal_number(n):
+    return 3*n**2 - 3*n + 1"
+llama3.2:3b-instruct-q5_K_M,34,87,merge_dictionaries_three,PASS,1,22.48,172,7.653,105.94,91,0.859,8.522,3.917,"def merge_dictionaries_three(dict1, dict2, dict3):
+    """"""
+    Merge three dictionaries into a single dictionary.
+    
+    Args:
+        dict1 (dict): The first dictionary to merge.
+        dict2 (dict): The second dictionary to merge.
+        dict3 (dict): The third dictionary to merge.
+    
+    Returns:
+        dict: A new dictionary containing all key-value pairs from the input dictionaries.
+    """"""
+    merged_dict = {}
+    for key, value in dict1.items():
+        merged_dict[key] = value
+    for key, value in dict2.items():
+        if key not in merged_dict:
+            merged_dict[key] = value
+    for key, value in dict3.items():
+        if key not in merged_dict:
+            merged_dict[key] = value
+    return merged_dict"
+llama3.2:3b-instruct-q5_K_M,35,88,freq_count,PASS,1,21.02,22,1.046,105.55,95,0.9,1.964,3.945,"from collections import Counter
+
+def freq_count(lst):
+    return dict(Counter(lst))"
+llama3.2:3b-instruct-q5_K_M,36,89,closest_num,FAIL (Assertion/Syntax),0,21.31,20,0.938,109.3,87,0.796,1.744,3.958,"def closest_num(n):
+    return n - (n % 2)"
+llama3.2:3b-instruct-q5_K_M,37,90,len_log,PASS,1,21.18,21,0.991,108.72,88,0.809,1.81,3.969,"def len_log(lst):
+    return max(len(word) for word in lst)"
+llama3.2:3b-instruct-q5_K_M,38,91,find_substring,PASS,1,21.18,110,5.194,103.3,98,0.949,6.152,3.981,"def find_substring(string_list, target_string):
+    """"""
+    This function checks if a target string is present as a substring in a given list of string values.
+
+    Args:
+        string_list (list): A list of string values.
+        target_string (str): The target string to be searched.
+
+    Returns:
+        bool: True if the target string is found as a substring, False otherwise.
+    """"""
+    for string in string_list:
+        if target_string in string:
+            return True
+    return False"
+llama3.2:3b-instruct-q5_K_M,39,92,is_undulating,FAIL (Assertion/Syntax),0,20.99,71,3.382,102.37,94,0.918,4.316,4.003,"def is_undulating(n):
+    n = str(n)
+    for i in range(len(n) - 1):
+        if n[i] != n[i+1]:
+            if i > 0 and n[i-1] == n[i+1]:
+                return False
+            return True
+    return False"
+llama3.2:3b-instruct-q5_K_M,40,93,power,PASS,1,20.68,17,0.822,105.03,90,0.857,1.691,4.021,"def power(a, b):
+    return a ** b"
+llama3.2:3b-instruct-q5_K_M,41,94,index_minimum,FAIL (Assertion/Syntax),0,20.22,31,1.533,100.69,98,0.973,2.517,4.032,"def index_minimum(tuples_list):
+    return min(range(len(tuples_list)), key=lambda i: tuples_list[i][1])"
+llama3.2:3b-instruct-q5_K_M,42,95,Find_Min_Length,PASS,1,20.33,27,1.328,103.39,95,0.919,2.258,4.026,"def Find_Min_Length(list_of_lists):
+    return min(len(sublist) for sublist in list_of_lists)"
+llama3.2:3b-instruct-q5_K_M,43,96,divisor,PASS,1,20.42,47,2.302,101.83,91,0.894,3.206,4.039,"def divisor(n):
+    count = 0
+    for i in range(1, n + 1):
+        if n % i == 0:
+            count += 1
+    return count"
+llama3.2:3b-instruct-q5_K_M,44,97,frequency_lists,PASS,1,20.7,71,3.429,103.24,96,0.93,4.372,4.054,"def frequency_lists(lists):
+    flat_list = [item for sublist in lists for item in sublist]
+    frequency_dict = {}
+    for item in flat_list:
+        if item in frequency_dict:
+            frequency_dict[item] += 1
+        else:
+            frequency_dict[item] = 1
+    return frequency_dict"
+llama3.2:3b-instruct-q5_K_M,45,98,multiply_num,PASS,1,20.5,34,1.659,101.23,95,0.938,2.611,4.072,"def multiply_num(lst):
+    product = 1
+    for num in lst:
+        product *= num
+    return product / len(lst)"
+llama3.2:3b-instruct-q5_K_M,46,99,decimal_to_binary,PASS,1,20.58,72,3.498,98.92,100,1.011,4.521,4.085,"def decimal_to_binary(n):
+    return bin(n).replace(""0b"", """")
+
+# Test the function
+print(decimal_to_binary(10))  # Output: 1010
+print(decimal_to_binary(20))  # Output: 10100
+print(decimal_to_binary(30))  # Output: 11110"
+llama3.2:3b-instruct-q5_K_M,47,100,next_smallest_palindrome,PASS,1,20.93,56,2.676,102.33,100,0.977,3.667,4.103,"def next_smallest_palindrome(n):
+    def is_palindrome(x):
+        return str(x) == str(x)[::-1]
+
+    n += 1
+    while not is_palindrome(n):
+        n += 1
+    return n"
+llama3.2:3b-instruct-q5_K_M,48,101,kth_element,PASS,1,20.67,107,5.176,102.07,96,0.941,6.13,4.12,"def kth_element(arr, k):
+    """"""
+    This function finds the kth element in the given array using 1-based indexing.
+
+    Parameters:
+    arr (list): The input array.
+    k (int): The position of the element to be found (1-based indexing).
+
+    Returns:
+    The kth element in the array if it exists, otherwise None.
+    """"""
+    if k < 1 or k > len(arr):
+        return None
+    return arr[k - 1]"
+llama3.2:3b-instruct-q5_K_M,49,102,snake_to_camel,FAIL (Assertion/Syntax),0,20.58,38,1.847,100.06,93,0.929,2.792,4.142,"def snake_to_camel(s):
+    components = s.split('_')
+    return components[0] + ''.join(x.title() for x in components[1:])"

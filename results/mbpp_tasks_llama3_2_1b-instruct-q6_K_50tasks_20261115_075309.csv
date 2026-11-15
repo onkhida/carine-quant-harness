@@ -1,0 +1,231 @@
+model,task_index,task_id,function_name,status,passed,eval_rate_tok_sec,eval_count,eval_duration_sec,prompt_eval_rate_tok_sec,prompt_eval_count,prompt_eval_duration_sec,total_duration_sec,rss_gib,generated_code
+llama3.2:1b-instruct-q6_K,0,11,remove_Occ,FAIL (Assertion/Syntax),0,52.64,32,0.608,312.23,95,0.304,0.914,1.869,"def remove_Occ(char, string):
+    return string.replace(char, '', 1) + string.replace(char, '', -1)"
+llama3.2:1b-instruct-q6_K,1,12,sort_matrix,PASS,1,52.36,56,1.07,416.14,94,0.226,1.299,1.869,"def sort_matrix(matrix):
+    return sorted(matrix, key=sum)
+
+# Example usage:
+matrix = [[5, 2, 8], [3, 1, 7], [4, 9, 6]]
+print(sort_matrix(matrix))"
+llama3.2:1b-instruct-q6_K,2,14,find_Volume,FAIL (Assertion/Syntax),0,52.67,23,0.437,423.44,90,0.213,0.654,1.874,"def find_Volume(length, width, height):
+    return length * width * height"
+llama3.2:1b-instruct-q6_K,3,16,text_lowercase_underscore,PASS,1,48.25,25,0.518,402.73,103,0.256,0.779,1.877,"def text_lowercase_underscore(s):
+    return '_' in s and s.replace('_', '').islower()"
+llama3.2:1b-instruct-q6_K,4,17,square_perimeter,PASS,1,52.86,66,1.248,407.38,94,0.231,1.484,1.881,"def square_perimeter(side_length):
+    """"""
+    Calculate the perimeter of a square given its side length.
+
+    Args:
+        side_length (float): The length of one side of the square.
+
+    Returns:
+        float: The perimeter of the square.
+    """"""
+    return 4 * side_length"
+llama3.2:1b-instruct-q6_K,5,18,remove_dirty_chars,PASS,1,51.81,33,0.637,414.81,95,0.229,0.872,1.886,"def remove_dirty_chars(str1, str2):
+    return ''.join([c for c in str1 if c not in str2])"
+llama3.2:1b-instruct-q6_K,6,19,test_duplicate,PASS,1,49.26,40,0.812,413.69,91,0.22,1.037,1.89,"def test_duplicate(arr):
+    seen = set()
+    for num in arr:
+        if num in seen:
+            return True
+        seen.add(num)
+    return False"
+llama3.2:1b-instruct-q6_K,7,20,is_woodall,FAIL (Assertion/Syntax),0,46.36,22,0.475,371.29,94,0.253,0.734,1.894,"def is_woodall(n):
+    return n % 3 == 0"
+llama3.2:1b-instruct-q6_K,8,56,check,FAIL (Assertion/Syntax),0,47.98,37,0.771,359.81,91,0.253,1.03,1.898,"def check(n):
+    return str(n) == str(n) + '1' and str(n)[::-1] == str(n) + '11'"
+llama3.2:1b-instruct-q6_K,9,57,find_Max_Num,FAIL (Assertion/Syntax),0,50.23,84,1.672,370.83,97,0.262,1.94,1.902,"def find_Max_Num(digits):
+    if not digits:
+        return 0
+
+    max_num = 0
+    for i in range(len(digits)):
+        for j in range(i + 1, len(digits) + 1):
+            num = int(str(digits[i]) + str(digits[j]))
+            if num > max_num:
+                max_num = num
+
+    return max_num"
+llama3.2:1b-instruct-q6_K,10,58,opposite_Signs,PASS,1,44.8,39,0.871,393.45,98,0.249,1.126,1.908,"def opposite_Signs(a, b):
+    return (a > 0 and b < 0) or (a < 0 and b > 0)"
+llama3.2:1b-instruct-q6_K,11,59,is_octagonal,FAIL (Assertion/Syntax),0,44.52,48,1.078,374.86,88,0.235,1.32,1.912,"def is_octagonal(n):
+    return n * (3 * n - 3) // 2
+
+def nth_octagonal(n):
+    return is_octagonal(n)
+
+print(nth_octagonal(10))"
+llama3.2:1b-instruct-q6_K,12,61,count_Substrings,FAIL (Assertion/Syntax),0,48.77,103,2.112,355.31,98,0.276,2.393,1.917,"def count_Substrings():
+    count = 0
+    for length in range(1, 100):  # assuming the maximum length is 100
+        for i in range(1, length + 1):
+            for j in range(i, length + 1):
+                substring = str(i) + str(j) + str(length - j)
+                if sum(int(digit) for digit in substring) == length:
+                    count += 1
+    return count"
+llama3.2:1b-instruct-q6_K,13,62,smallest_num,PASS,1,46.99,15,0.319,401.37,89,0.222,0.548,1.923,"def smallest_num(lst):
+    return min(lst)"
+llama3.2:1b-instruct-q6_K,14,63,max_difference,FAIL (Assertion/Syntax),0,45.5,26,0.571,366.36,92,0.251,0.827,1.926,"def max_difference(tup):
+    tup.sort()
+    return tup[-1] - tup[0]"
+llama3.2:1b-instruct-q6_K,15,64,subject_marks,PASS,1,45.48,27,0.594,353.7,92,0.26,0.86,1.93,"def subject_marks(tuples_list):
+    return sorted(tuples_list, key=lambda x: x[1])"
+llama3.2:1b-instruct-q6_K,16,65,recursive_list_sum,FAIL (Assertion/Syntax),0,52.7,210,3.985,377.1,91,0.241,4.231,1.934,"def recursive_list_sum(lst):
+    """"""
+    This function takes a list as input, flattens it, and returns the sum of all its elements.
+    
+    Args:
+        lst (list): The input list to be flattened and summed.
+    
+    Returns:
+        int: The sum of all elements in the flattened list.
+    """"""
+    # Initialize the sum variable to 0
+    total_sum = 0
+    
+    # Define a helper function to recursively flatten the list
+    def flatten_and_sum(lst):
+        # Iterate over each element in the list
+        for element in lst:
+            # If the element is a list itself, recursively call the function on it
+            if isinstance(element, list):
+                flatten_and_sum(element)
+            # If the element is not a list, add it to the total sum
+            else:
+                total_sum += element
+    
+    # Call the helper function on the input list
+    flatten_and_sum(lst)
+    
+    # Return the total sum
+    return total_sum"
+llama3.2:1b-instruct-q6_K,17,66,pos_count,PASS,1,47.05,25,0.531,422.56,90,0.213,0.752,1.944,"def pos_count(lst):
+    return sum(1 for num in lst if num > 0)"
+llama3.2:1b-instruct-q6_K,18,67,bell_number,FAIL (Assertion/Syntax),0,46.17,40,0.866,374.4,92,0.246,1.117,1.948,"def bell_number(n):
+    if n == 0:
+        return 1
+    else:
+        return bell_number(n-1) + bell_number(n-2)"
+llama3.2:1b-instruct-q6_K,19,68,is_Monotonic,PASS,1,49.52,54,1.091,389.64,97,0.249,1.345,1.952,"def is_Monotonic(arr):
+    return all(arr[i] <= arr[i+1] for i in range(len(arr)-1)) or all(arr[i] >= arr[i+1] for i in range(len(arr)-1))"
+llama3.2:1b-instruct-q6_K,20,69,is_sublist,FAIL (Assertion/Syntax),0,48.41,21,0.434,397.21,92,0.232,0.67,1.957,"def is_sublist(lst, sublst):
+    return sublst in lst"
+llama3.2:1b-instruct-q6_K,21,70,get_equal,FAIL (Assertion/Syntax),0,46.21,28,0.606,387.11,91,0.235,0.845,1.961,"def get_equal(*args):
+    return all(len(arg) == len(args[0]) for arg in args)"
+llama3.2:1b-instruct-q6_K,22,71,comb_sort,PASS,1,44.25,69,1.559,383.73,85,0.222,1.786,1.964,"def comb_sort(lst):
+    n = len(lst)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if lst[j] > lst[j+1]:
+                lst[j], lst[j+1] = lst[j+1], lst[j]
+    return lst"
+llama3.2:1b-instruct-q6_K,23,72,dif_Square,FAIL (Assertion/Syntax),0,41.17,49,1.19,362.42,99,0.273,1.473,1.969,"def dif_Square(n):
+    for i in range(1, int(n**0.5) + 1):
+        if i**2 - n == 0:
+            return True
+    return False"
+llama3.2:1b-instruct-q6_K,24,74,is_samepatterns,FAIL (Assertion/Syntax),0,43.51,45,1.034,346.15,93,0.269,1.31,1.974,"def is_samepatterns(patterns):
+    for i in range(len(patterns) - 1):
+        if patterns[i] != patterns[i + 1]:
+            return False
+    return True"
+llama3.2:1b-instruct-q6_K,25,75,find_tuples,PASS,1,44.63,51,1.143,359.29,95,0.264,1.415,1.979,"def find_tuples(tuples, k):
+    def is_divisible(tup):
+        return all(x % k == 0 for x in tup)
+
+    return [tup for tup in tuples if is_divisible(tup)]"
+llama3.2:1b-instruct-q6_K,26,77,is_Diff,PASS,1,45.33,21,0.463,359.48,92,0.256,0.725,1.984,"def is_Diff(n):
+    return n % 11 == 0"
+llama3.2:1b-instruct-q6_K,27,79,word_len,PASS,1,44.49,22,0.494,359.99,92,0.256,0.758,1.987,"def word_len(word):
+    return len(word) % 2 != 0"
+llama3.2:1b-instruct-q6_K,28,80,tetrahedral_number,PASS,1,46.12,33,0.716,374.27,91,0.243,0.964,1.991,"def tetrahedral_number(n):
+    return n * (n + 1) * (n + 2) // 6"
+llama3.2:1b-instruct-q6_K,29,82,volume_sphere,PASS,1,46.69,30,0.643,388.23,86,0.222,0.869,1.995,"import math
+
+def volume_sphere(radius):
+    return (4/3) * math.pi * (radius ** 3)"
+llama3.2:1b-instruct-q6_K,30,83,get_Char,FAIL (Assertion/Syntax),0,45.48,43,0.945,365.29,101,0.276,1.227,1.999,"def get_Char(s):
+    result = 0
+    for char in s:
+        result = (result + ord(char)) % 26
+    return chr(result + 97)"
+llama3.2:1b-instruct-q6_K,31,84,sequence,FAIL (Assertion/Syntax),0,48.39,61,1.26,387.02,89,0.23,1.497,2.003,"def sequence(n):
+    def newman_conway_sequence(n):
+        sequence = [1]
+        for i in range(1, n):
+            sequence.append(sequence[i-1] + sequence[i-2])
+        return sequence
+
+    return newman_conway_sequence(n)"
+llama3.2:1b-instruct-q6_K,32,85,surfacearea_sphere,PASS,1,45.44,28,0.616,413.27,89,0.215,0.836,2.008,"import math
+
+def surfacearea_sphere(radius):
+    return 4 * math.pi * (radius ** 2)"
+llama3.2:1b-instruct-q6_K,33,86,centered_hexagonal_number,FAIL (Assertion/Syntax),0,46.26,43,0.93,371.58,92,0.248,1.183,2.011,"def centered_hexagonal_number(n):
+    if n <= 0:
+        return 0
+    else:
+        return n * (3 * n - 1) // 2"
+llama3.2:1b-instruct-q6_K,34,87,merge_dictionaries_three,FAIL (Assertion/Syntax),0,46.62,34,0.729,385.8,91,0.236,0.973,2.011,"def merge_dictionaries_three(dict1, dict2, dict3):
+    return {**dict1, **dict2, **dict3}"
+llama3.2:1b-instruct-q6_K,35,88,freq_count,PASS,1,51.81,54,1.042,381.35,95,0.249,1.297,2.015,"def freq_count(lst):
+    freq_dict = {}
+    for item in lst:
+        if item in freq_dict:
+            freq_dict[item] += 1
+        else:
+            freq_dict[item] = 1
+    return freq_dict"
+llama3.2:1b-instruct-q6_K,36,89,closest_num,PASS,1,48.22,17,0.353,425.37,87,0.205,0.563,2.019,"def closest_num(n):
+    return n - 1"
+llama3.2:1b-instruct-q6_K,37,90,len_log,FAIL (Assertion/Syntax),0,47.13,20,0.424,386.67,88,0.228,0.657,2.022,"def len_log(s):
+    return len(max(s.split(), key=len))"
+llama3.2:1b-instruct-q6_K,38,91,find_substring,FAIL (Assertion/Syntax),0,46.11,37,0.802,373.26,98,0.263,1.07,2.026,"def find_substring(main_list, sub_string):
+    for item in main_list:
+        if sub_string in item:
+            return item
+    return None"
+llama3.2:1b-instruct-q6_K,39,92,is_undulating,FAIL (Assertion/Syntax),0,46.6,22,0.472,383.84,94,0.245,0.722,2.03,"def is_undulating(n):
+    return n % 2 == 0"
+llama3.2:1b-instruct-q6_K,40,93,power,PASS,1,47.6,17,0.357,387.59,90,0.232,0.594,2.033,"def power(a, b):
+    return a ** b"
+llama3.2:1b-instruct-q6_K,41,94,index_minimum,PASS,1,45.5,27,0.593,368.98,98,0.266,0.864,2.037,"def index_minimum(tuples):
+    return min(tuples, key=lambda x: x[1])[0]"
+llama3.2:1b-instruct-q6_K,42,95,Find_Min_Length,PASS,1,45.54,23,0.505,367.04,95,0.259,0.77,2.04,"def Find_Min_Length(lists):
+    return min(len(lst) for lst in lists)"
+llama3.2:1b-instruct-q6_K,43,96,divisor,PASS,1,45.21,47,1.04,363.85,91,0.25,1.295,2.024,"def divisor(n):
+    count = 0
+    for i in range(1, n + 1):
+        if n % i == 0:
+            count += 1
+    return count"
+llama3.2:1b-instruct-q6_K,44,97,frequency_lists,PASS,1,44.22,62,1.402,346.04,96,0.277,1.685,2.029,"def frequency_lists(lst):
+    freq_dict = {}
+    for sublist in lst:
+        for elem in sublist:
+            if elem in freq_dict:
+                freq_dict[elem] += 1
+            else:
+                freq_dict[elem] = 1
+    return freq_dict"
+llama3.2:1b-instruct-q6_K,45,98,multiply_num,PASS,1,44.12,34,0.771,350.26,95,0.271,1.049,2.033,"def multiply_num(numbers):
+    result = 1
+    for num in numbers:
+        result *= num
+    return result / len(numbers)"
+llama3.2:1b-instruct-q6_K,46,99,decimal_to_binary,PASS,1,46.34,18,0.388,349.53,100,0.286,0.68,2.037,"def decimal_to_binary(n):
+    return bin(n)[2:]"
+llama3.2:1b-instruct-q6_K,47,100,next_smallest_palindrome,FAIL (Assertion/Syntax),0,44.15,53,1.2,376.14,100,0.266,1.471,2.041,"def next_smallest_palindrome(n):
+    i = 1
+    while True:
+        palindrome = int(str(i) + str(i)[::-1])
+        if palindrome > n:
+            return palindrome
+        i += 1"
+llama3.2:1b-instruct-q6_K,48,101,kth_element,PASS,1,43.5,21,0.483,305.27,96,0.314,0.804,2.045,"def kth_element(arr, k):
+    return arr[k - 1]"
+llama3.2:1b-instruct-q6_K,49,102,snake_to_camel,FAIL (Assertion/Syntax),0,44.05,41,0.931,342.76,93,0.271,1.209,2.049,"def snake_to_camel(snake_str):
+    words = snake_str.split('_')
+    return words[0] + ''.join(word.capitalize() for word in words[1:])"
