@@ -1,18 +1,64 @@
-"""System telemetry and resource tracking for Ollama and local LLM processes."""
+"""System telemetry, hardware autodetection, and resource tracking for LLM processes."""
 
 import os
+import platform
+from typing import Any, Dict, List, Optional
 import psutil
-from typing import List, Optional
+
+
+def detect_host_environment() -> Dict[str, Any]:
+    """Probes host hardware architecture, OS, memory, and accelerator capabilities."""
+    system_os = platform.system()
+    machine_arch = platform.machine()
+    phys_cores = psutil.cpu_count(logical=False) or 1
+    log_cores = psutil.cpu_count(logical=True) or 1
+    vm = psutil.virtual_memory()
+    total_ram_gib = round(vm.total / (1024 ** 3), 2)
+    avail_ram_gib = round(vm.available / (1024 ** 3), 2)
+
+    accelerator = "cpu_apu"
+    suggested_profile = "edge_apu"
+
+    # 1. Check for Apple Silicon
+    if system_os == "Darwin" and ("arm" in machine_arch.lower() or "aarch" in machine_arch.lower()):
+        accelerator = "apple_metal"
+        suggested_profile = "apple_silicon"
+
+    # 2. Check for CUDA / ROCm via torch if available
+    try:
+        import torch
+        if torch.cuda.is_available():
+            device_name = torch.cuda.get_device_name(0).lower()
+            if "radeon" in device_name or "rocm" in device_name:
+                accelerator = "rocm"
+            else:
+                accelerator = "cuda"
+            suggested_profile = "discrete_gpu"
+    except Exception:
+        pass
+
+    # 3. Classify CPU/APU profile based on RAM capacity
+    if accelerator == "cpu_apu":
+        if total_ram_gib >= 64.0:
+            suggested_profile = "cloud_workstation"
+        else:
+            suggested_profile = "edge_apu"
+
+    return {
+        "os": system_os,
+        "arch": machine_arch,
+        "physical_cores": phys_cores,
+        "logical_cores": log_cores,
+        "total_memory_gib": total_ram_gib,
+        "available_memory_gib": avail_ram_gib,
+        "accelerator": accelerator,
+        "suggested_profile": suggested_profile,
+    }
 
 
 def get_hardware_info() -> dict:
-    """Returns basic host hardware telemetry."""
-    return {
-        "physical_cores": psutil.cpu_count(logical=False),
-        "logical_cores": psutil.cpu_count(logical=True),
-        "total_memory_gib": round(psutil.virtual_memory().total / (1024 ** 3), 2),
-        "available_memory_gib": round(psutil.virtual_memory().available / (1024 ** 3), 2),
-    }
+    """Returns basic host hardware telemetry for backward compatibility."""
+    return detect_host_environment()
 
 
 def get_ollama_processes() -> List[psutil.Process]:

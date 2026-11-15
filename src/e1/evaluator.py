@@ -1,10 +1,17 @@
 """Reasoning retention (MBPP pass@1) and hardware performance evaluation loop."""
 
+import os
 import time
 from typing import Any, Dict, List, Optional, Tuple
+
+# Set offline cache preference before importing datasets
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
+
 import pandas as pd
 from datasets import load_dataset
 
+from e1.config import AppConfig, ModelSpec
 from e1.ollama_client import OllamaClient
 from e1.prompts import build_mbpp_prompt, extract_python_code, extract_target_function_name
 from e1.sandbox import sandbox_execute_code
@@ -14,15 +21,18 @@ from e1.telemetry import get_ollama_rss_gib
 def load_mbpp_dataset(split: str = "test"):
     """Loads Google's sanitized MBPP benchmark dataset with offline cache support."""
     try:
-        import os
-        os.environ.setdefault("HF_HUB_OFFLINE", "1")
-        os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
         return load_dataset("google-research-datasets/mbpp", "sanitized", split=split)
     except Exception:
-        import os
-        os.environ.pop("HF_HUB_OFFLINE", None)
-        os.environ.pop("HF_DATASETS_OFFLINE", None)
-        return load_dataset("google-research-datasets/mbpp", "sanitized", split=split)
+        # Retry with online mode if cache was missing
+        env_hub = os.environ.pop("HF_HUB_OFFLINE", None)
+        env_ds = os.environ.pop("HF_DATASETS_OFFLINE", None)
+        try:
+            return load_dataset("google-research-datasets/mbpp", "sanitized", split=split)
+        finally:
+            if env_hub is not None:
+                os.environ["HF_HUB_OFFLINE"] = env_hub
+            if env_ds is not None:
+                os.environ["HF_DATASETS_OFFLINE"] = env_ds
 
 
 def evaluate_mbpp_model(
@@ -31,6 +41,9 @@ def evaluate_mbpp_model(
     num_samples: int = 50,
     client: Optional[OllamaClient] = None,
     timeout_sec: int = 5,
+    temperature: float = 0.0,
+    max_tokens: int = 256,
+    warm_up_mitigation: bool = True,
     unload_after_eval: bool = True,
     verbose: bool = True,
 ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
@@ -56,11 +69,12 @@ def evaluate_mbpp_model(
         print(f"{'='*70}")
 
     # Cold-start mitigation: warm-up query to page model weights into memory
-    if verbose:
-        print("    [+] Running warm-up query (cold-start mitigation)...", end="", flush=True)
-    _ = client.generate(model_name, "def warm_up(): pass", num_predict=16)
-    if verbose:
-        print(" [DONE]")
+    if warm_up_mitigation:
+        if verbose:
+            print("    [+] Running warm-up query (cold-start mitigation)...", end="", flush=True)
+        _ = client.generate(model_name, "def warm_up(): pass", num_predict=16)
+        if verbose:
+            print(" [DONE]")
 
     task_records: List[Dict[str, Any]] = []
 
@@ -80,8 +94,8 @@ def evaluate_mbpp_model(
         gen_metrics = client.generate(
             model=model_name,
             prompt=prompt,
-            temperature=0.0,
-            num_predict=256,
+            temperature=temperature,
+            num_predict=max_tokens,
         )
 
         # Step 4: Capture Ollama process resident memory footprint (RSS)
@@ -164,4 +178,3 @@ def evaluate_mbpp_model(
             print(" [DONE]")
 
     return df_tasks, summary
-

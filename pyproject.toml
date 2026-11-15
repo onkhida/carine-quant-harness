@@ -1,7 +1,7 @@
 [project]
 name = "e1"
 version = "0.1.0"
-description = "Add your description here"
+description = "CaRINE: Hardware-Aware LLM Quantization Benchmarking Suite"
 readme = "README.md"
 authors = [
     { name = "Daniel Eta", email = "44735336+onkhida@users.noreply.github.com" }
@@ -14,6 +14,7 @@ dependencies = [
     "notebook>=7.6.3",
     "pandas>=3.0.6",
     "psutil>=7.2.2",
+    "pyyaml>=6.0.2",
     "seaborn>=0.13.2",
     "tabulate>=0.10.0",
     "torch>=2.14.1",
@@ -21,7 +22,7 @@ dependencies = [
 ]
 
 [project.scripts]
-e1 = "e1:main"
+e1 = "e1.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.12,<0.13.0"]
