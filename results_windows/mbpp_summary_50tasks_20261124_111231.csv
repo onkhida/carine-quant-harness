@@ -1,0 +1,5 @@
+Model,Total Tasks,Passed Tasks,MBPP pass@1 (%),Gen Throughput (tok/s),Prompt Eval Speed (tok/s),Avg Latency (s),Peak RSS (GiB)
+llama3.2:1b-instruct-q4_K_M,50,25,50.0,62.54,447.81,1.11,1.62
+llama3.2:1b-instruct-q5_K_M,50,25,50.0,58.01,481.74,0.97,1.7
+llama3.2:3b-instruct-q5_K_M,50,32,64.0,21.06,128.76,7.35,3.86
+qwen2.5-coder:1.5b,50,33,66.0,43.18,214.04,1.7,1.72
