@@ -8,3 +8,18 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Tool caches
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Local, machine-specific files (generate your own with `uv run e1 init`)
+config.yaml
+*.log
+
+# Submission archives built from the repo
+*.zip
