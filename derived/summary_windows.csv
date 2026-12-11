@@ -1,0 +1,5 @@
+Model tag,Model,Quant,Passed,Total,pass@1 (%),Gen tok/s (mean),Prompt tok/s (mean),Latency mean (s),Latency median (s),Peak RSS (GiB),Timeouts
+llama3.2:1b-instruct-q4_K_M,Llama 3.2 1B,Q4_K_M,25,50,50.0,62.54,447.81,1.11,0.88,1.62,0
+llama3.2:1b-instruct-q5_K_M,Llama 3.2 1B,Q5_K_M,25,50,50.0,58.01,481.74,0.97,0.83,1.7,1
+llama3.2:3b-instruct-q5_K_M,Llama 3.2 3B,Q5_K_M,32,50,64.0,21.06,128.76,7.35,2.36,3.86,0
+qwen2.5-coder:1.5b,Qwen2.5-Coder 1.5B,Q4_K_M,33,50,66.0,43.18,214.04,1.7,1.29,1.72,0
