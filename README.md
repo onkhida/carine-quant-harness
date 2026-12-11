@@ -75,6 +75,7 @@ The reported results were measured on one machine only: a Lenovo ThinkPad P14s G
 │   └── README.md               # Provenance, column units and caveats for every CSV
 ├── results_windows/            # Measured CSVs, Windows 11 Pro repeats (4 conditions); do not edit
 ├── derived/                    # Tables, statistics and charts generated from the CSVs
+├── tests/                      # pytest unit tests for the pure helper functions (`uv run pytest`)
 ├── scripts/
 │   ├── summarize_results.py    # Rebuilds everything in derived/ from the CSVs (no Ollama needed)
 │   ├── analyze_failures.py     # Older standalone version of `e1 analyze` (kept for history)
