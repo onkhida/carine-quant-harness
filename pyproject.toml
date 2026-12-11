@@ -1,8 +1,10 @@
 [project]
 name = "e1"
 version = "0.1.0"
-description = "CaRINE: Hardware-Aware LLM Quantization Benchmarking Suite"
+description = "CaRINE benchmark harness: MBPP pass@1, speed and memory of quantized small language models served by Ollama"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Daniel Eta", email = "44735336+onkhida@users.noreply.github.com" }
 ]
