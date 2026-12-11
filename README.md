@@ -20,15 +20,17 @@ The reported results were measured on one machine only: a Lenovo ThinkPad P14s G
 - [Repository Architecture](#repository-architecture)
 - [Prerequisites](#prerequisites)
 - [Installation & Quickstart](#installation--quickstart)
+- [Reproducing the Results](#reproducing-the-results)
 - [Interactive Setup Wizard](#interactive-setup-wizard)
 - [Configuration Schema (`config.yaml`)](#configuration-schema-configyaml)
 - [CLI Reference](#cli-reference)
   - [Hardware Diagnostic Probe (`e1 --probe`)](#1-hardware-diagnostic-probe)
-  - [Interactive Setup (`e1 init`)](#2-interactive-setup)
-  - [Benchmarking Execution (`e1 run`)](#3-benchmarking-execution)
-  - [Failure Mode Categorization (`e1 analyze`)](#4-failure-mode-categorization)
+  - [Setup Wizard (`e1 init`)](#2-setup-wizard)
+  - [Benchmark Run (`e1 run`)](#3-benchmark-run)
+  - [Failure Categorisation (`e1 analyze`)](#4-failure-categorisation)
 - [Benchmark Results & Empirical Insights](#benchmark-results--empirical-insights)
 - [Sandbox: What It Does and Does Not Do](#sandbox-what-it-does-and-does-not-do)
+- [Exploratory Notebook](#exploratory-notebook)
 - [License & Citation](#license--citation)
 
 ---
@@ -64,65 +66,120 @@ The reported results were measured on one machine only: a Lenovo ThinkPad P14s G
 
 ```
 .
-├── pyproject.toml              # Project metadata, dependencies, and [project.scripts] CLI entry point
-├── README.md                   # Repository documentation and benchmark results
-├── uv.lock                     # Deterministic dependency lockfile
-├── carine_exploratory_benchmark.ipynb # Exploratory notebooks and visualization prototypes
-├── results/                    # Ground-truth CSVs, Fedora runs (11 conditions + 1 pilot) + provenance README
-│   ├── mbpp_llama3.2_1b_instruct_q4_0_...csv
-│   ├── mbpp_llama3.2_3b_instruct_q5_K_M_...csv
-│   └── ...
-├── scripts/                    # Standalone utility scripts for analysis
+├── README.md                   # This file
+├── LICENSE                     # MIT licence
+├── pyproject.toml              # Package metadata, dependencies, `e1` command entry point
+├── uv.lock                     # Exact dependency versions (used by `uv sync`)
+├── carine_exploratory_benchmark.ipynb  # Early 5-task prototype notebook (see below); not the source of reported results
+├── results/                    # Measured CSVs, Fedora Linux (11 conditions + 1 pilot); do not edit
+│   └── README.md               # Provenance, column units and caveats for every CSV
+├── results_windows/            # Measured CSVs, Windows 11 Pro repeats (4 conditions); do not edit
+├── derived/                    # Tables, statistics and charts generated from the CSVs
+├── scripts/
+│   ├── summarize_results.py    # Rebuilds everything in derived/ from the CSVs (no Ollama needed)
+│   ├── analyze_failures.py     # Older standalone version of `e1 analyze` (kept for history)
+│   └── categorize_failures.py  # Helper for analyze_failures.py (duplicates e1.analysis)
 └── src/
-    └── e1/                     # Modular Python package
+    └── e1/                     # The Python package behind the `e1` command
         ├── __init__.py         # Package exports
-        ├── __main__.py         # Enables `python -m e1` execution
-        ├── analysis.py         # AST parser & sandbox failure mode categorizer
-        ├── cli.py              # CLI entry point (`e1` command dispatcher)
-        ├── config.py           # Dataclass configuration layer and YAML loader/serializer
-        ├── evaluator.py        # MBPP benchmark loop, sample batching, and progress reporter
-        ├── ollama_client.py    # Robust HTTP client for Ollama daemon API
-        ├── perplexity.py       # WikiText-2 sliding-window perplexity evaluator
-        ├── prompts.py          # Prompt formatting, code block extraction, and sanitization
-        ├── sandbox.py          # Subprocess execution sandbox with timeout enforcement
-        ├── telemetry.py        # Host hardware probe (CPU, RAM, GPU/Metal/ROCm/APU)
-        └── wizard.py           # Interactive terminal onboarding wizard
+        ├── __main__.py         # Enables `python -m e1`
+        ├── analysis.py         # `e1 analyze`: failure categories by re-running saved code
+        ├── cli.py              # Command-line interface (`e1`)
+        ├── config.py           # config.yaml schema, loading and saving
+        ├── evaluator.py        # MBPP loop: prompt, generate, measure, run tests
+        ├── ollama_client.py    # HTTP client for the Ollama API
+        ├── perplexity.py       # WikiText-2 perplexity (planned; not used by the CLI)
+        ├── prompts.py          # Prompt text, function-name and code extraction
+        ├── sandbox.py          # Runs generated code in a subprocess with a timeout
+        ├── telemetry.py        # Hardware detection and Ollama RSS sampling
+        └── wizard.py           # `e1 init` setup wizard
 ```
 
 ---
 
 ## Prerequisites
 
-1. **Python 3.14+**
-2. **[uv](https://github.com/astral-sh/uv)** (recommended fast Python package manager):
+1. **[uv](https://docs.astral.sh/uv/)**, the Python package manager used by this project:
    ```bash
+   # Linux / macOS
    curl -LsSf https://astral.sh/uv/install.sh | sh
+   # Windows (PowerShell)
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
    ```
-3. **[Ollama](https://ollama.ai)**:
-   Ensure the Ollama daemon is running locally:
-   ```bash
-   ollama serve
-   ```
+2. **Python 3.14.** uv installs it automatically on `uv sync` (the version is pinned in
+   `.python-version`), or explicitly with `uv python install 3.14`.
+3. **[Ollama](https://ollama.com/download)**, running in the background. The desktop installers
+   start it automatically; on Linux you can also run `ollama serve`.
 
 ---
 
 ## Installation & Quickstart
 
-Clone the repository and install dependencies with `uv`:
-
 ```bash
 git clone https://github.com/onkhida/carine-quant-harness.git
 cd carine-quant-harness
-
-# Sync and install virtual environment with CLI tool
-uv sync
+uv sync                  # creates .venv and installs the exact versions in uv.lock
+uv run e1 --probe        # shows detected hardware and whether Ollama is reachable
+uv run pytest            # unit tests (no Ollama or internet needed)
 ```
 
-Verify the installation by running the hardware diagnostic probe:
+---
+
+## Reproducing the Results
+
+### Regenerate the tables, statistics and charts (no Ollama needed)
+
+Everything in the results section below, in `derived/`, and the statistics quoted in the
+report can be rebuilt from the committed CSVs alone:
 
 ```bash
-uv run e1 --probe
+uv sync
+uv run python scripts/summarize_results.py
 ```
+
+This reads `results/` and `results_windows/`, checks that every summary CSV agrees with its
+per-task CSV, and rewrites `derived/summary.md`, `derived/summary_fedora.csv`,
+`derived/summary_windows.csv`, `derived/fig_bitwidth.png` and `derived/fig_tradeoff.png`.
+
+### Re-run the benchmark (requires Ollama)
+
+1. Install the prerequisites above and run `uv sync`.
+2. Pull the 11 model tags used in the study (roughly 18 GB of downloads):
+   ```bash
+   for m in llama3.2:1b-instruct-q4_0 llama3.2:1b-instruct-q4_K_M llama3.2:1b-instruct-q5_K_M llama3.2:1b-instruct-q6_K llama3.2:1b llama3.2:3b llama3.2:3b-instruct-q5_K_M llama3.2:3b-instruct-q6_K llama3.2:3b-instruct-q8_0 qwen2.5-coder:1.5b qwen2.5-coder:1.5b-instruct-q8_0; do ollama pull "$m"; done
+   ```
+   (On Windows PowerShell, run `ollama pull <tag>` once per tag.) The pilot
+   `llama3.2:3b-text-q8_0` is optional.
+3. Run 50 tasks per model, writing into a new folder so the original CSVs stay untouched:
+   ```bash
+   uv run e1 run --samples 50 --output-dir my_results --models \
+     llama3.2:1b-instruct-q4_0 llama3.2:1b-instruct-q4_K_M llama3.2:1b-instruct-q5_K_M \
+     llama3.2:1b-instruct-q6_K llama3.2:1b \
+     llama3.2:3b llama3.2:3b-instruct-q5_K_M llama3.2:3b-instruct-q6_K llama3.2:3b-instruct-q8_0 \
+     qwen2.5-coder:1.5b qwen2.5-coder:1.5b-instruct-q8_0
+   ```
+   To avoid the RSS caveat described in `results/README.md` (the harness's own process being
+   counted because its command line contains `llama`), you can instead list the tags under
+   `models:` in `config.yaml` (create one with `uv run e1 init`) and run
+   `uv run e1 run --samples 50 --output-dir my_results`.
+4. Each run writes one `mbpp_tasks_*.csv` per model and one `mbpp_summary_*.csv` into
+   `my_results/`. (`scripts/summarize_results.py` only reads the study's own `results/` and
+   `results_windows/` folders.)
+
+Things to know:
+
+- **MBPP is downloaded from Hugging Face on the first run** (`google-research-datasets/mbpp`,
+  `sanitized`, `test` split), so the first run needs internet access. Later runs use the cache.
+- **Decoding is fixed:** temperature 0 and at most 256 generated tokens for every model,
+  with Ollama's default context (4096 tokens in the study). These values are set in the code,
+  not in `config.yaml`.
+- **Expect small differences.** Even with temperature 0, the same model on the same laptop
+  agreed on 47 or 48 of 50 tasks between Fedora and Windows. A different Ollama version, model
+  build or CPU will change speeds and may change a few pass/fail outcomes.
+- **Run on a quiet machine.** Other programs affect tokens/s and latency (see the 217 s stall
+  in the Windows data).
+- At the end of a run, `e1 analyze` runs automatically and re-executes the saved code (pass
+  `--no-analyze` to skip it).
 
 ---
 
@@ -222,40 +279,47 @@ What the harness actually reads from this file:
 
 ## CLI Reference
 
-The `e1` executable provides four primary modes of operation.
+Put options **after** the subcommand they belong to (`e1 run --samples 10`). The only options
+that go **before** the subcommand are `--config`, `--probe` and `--wizard`.
 
 ### 1. Hardware Diagnostic Probe
-Inspect host CPU, memory, accelerators, and active Ollama models:
 ```bash
 uv run e1 --probe
 ```
 
-### 2. Interactive Setup
-Run the onboarding wizard to configure hardware profiles and model suites:
+### 2. Setup Wizard
 ```bash
 uv run e1 init [--output PATH] [--non-interactive]
 ```
 
-### 3. Benchmarking Execution
-Execute the evaluation sweep as defined in `config.yaml`:
+### 3. Benchmark Run
 ```bash
-uv run e1 run
-```
+uv run e1 run                                   # everything from config.yaml (or built-in defaults)
 
-You can override configuration settings on the fly without editing the YAML file:
-```bash
-# Run a single model across 10 samples into a custom test directory:
+# One model, 10 tasks, into a separate folder:
 uv run e1 run --models llama3.2:1b --samples 10 --output-dir test_results
 
-# Execute with a specific config file and custom sandbox timeout:
-uv run e1 run --config my_custom_config.yaml --timeout 10
+# A specific config file and a 10 s sandbox timeout (--config goes before `run`):
+uv run e1 --config my_config.yaml run --timeout 10
 ```
 
-### 4. Failure Mode Categorization
-Classify generated test CSVs into AST syntax, logic assertion, and timeout failures:
+Options for `run`: `--models TAG [TAG ...]`, `--samples N`, `--output-dir DIR`,
+`--timeout SECONDS`, `--no-unload`, `--no-analyze`.
+
+> **Known quirk:** the same options are also accepted before the subcommand
+> (`e1 --samples 10 run`), but there they are silently replaced by the subcommand's defaults and
+> have no effect. Always use the `e1 run --samples 10` form.
+
+### 4. Failure Categorisation
 ```bash
 uv run e1 analyze [--results-dir PATH]
 ```
+
+Sorts every failed task in the folder's `mbpp_tasks_*.csv` files into *syntax/formatting*,
+*logical/algorithmic* or *timeout* and prints a table. It needs the MBPP dataset (downloaded on
+first use) and **re-runs the saved model code** to inspect the error, with the same sandbox
+caveats as the benchmark. `scripts/analyze_failures.py` and `scripts/categorize_failures.py`
+are an earlier standalone version of the same analysis, kept for history; use `e1 analyze`.
 
 ---
 
@@ -381,3 +445,25 @@ What `e1.sandbox.sandbox_execute_code` actually does:
 It does **not** restrict file system access, network access, memory use or child processes.
 There is no container, chroot or permission drop. `e1 analyze` re-runs saved generated code in
 the same way.
+
+---
+
+## Exploratory Notebook
+
+`carine_exploratory_benchmark.ipynb` is the early prototype written before the `e1` package. It
+ran a **5-task** demo on two models with a shorter prompt and a simpler memory measurement, and
+includes a draft perplexity cell that was never used. Its saved outputs (including one failed
+request for a model that was not yet installed) are kept as a record of that exploration. **None
+of the reported results come from the notebook**; they all come from `e1 run` and the CSVs in
+`results/` and `results_windows/`.
+
+---
+
+## License & Citation
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Daniel Eta.
+
+If you use this harness or its data, please cite it as:
+
+> Eta, D. (2026). *e1: a harness for measuring quantization trade-offs of small language models
+> on a CPU-only laptop* (CaRINE project, SOAN328, Ashesi University). Software and data.
