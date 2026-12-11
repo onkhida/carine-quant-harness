@@ -30,6 +30,7 @@ The reported results were measured on one machine only: a Lenovo ThinkPad P14s G
   - [Failure Categorisation (`e1 analyze`)](#4-failure-categorisation)
 - [Benchmark Results & Empirical Insights](#benchmark-results--empirical-insights)
 - [Sandbox: What It Does and Does Not Do](#sandbox-what-it-does-and-does-not-do)
+- [Known Limitations & Suggested Fixes (Not Applied)](#known-limitations--suggested-fixes-not-applied)
 - [Exploratory Notebook](#exploratory-notebook)
 - [License & Citation](#license--citation)
 
@@ -446,6 +447,66 @@ What `e1.sandbox.sandbox_execute_code` actually does:
 It does **not** restrict file system access, network access, memory use or child processes.
 There is no container, chroot or permission drop. `e1 analyze` re-runs saved generated code in
 the same way.
+
+---
+
+## Known Limitations & Suggested Fixes (Not Applied)
+
+The items below were found while preparing this repository for submission. **None of them has
+been changed in the code**, because changing them would change how future measurements are
+taken and make new runs incomparable with the reported ones. They are listed so a follow-up
+study can fix them deliberately.
+
+1. **RSS may include non-Ollama processes.** `telemetry.get_ollama_processes()` sums every
+   process whose name *or command line* contains `llama` or `ollama`. When the harness is
+   started as `uv run e1 run --models llama3.2:...`, its own Python process (which has PyTorch
+   loaded) matches too, so its memory may be added to *Peak RSS*. It is not recorded which runs
+   were started this way, so the inflation is *possible*, not confirmed.
+   *Suggested fix:* match only Ollama executables by process name (`ollama`, `ollama.exe`,
+   `ollama_llama_server`, `llama-server`), always exclude `os.getpid()` and its parent
+   processes, and save the matched PIDs and names with each sample.
+2. **RSS is sampled once per task, after generation.** *Suggested fix:* sample in a background
+   thread every ~100 ms during each request and record the true maximum.
+3. **Options placed before the subcommand are ignored.** `e1 --samples 10 run` silently runs
+   with the default sample count, because the `run` subcommand's defaults (`None`) overwrite the
+   root values. *Suggested fix:* remove the duplicate root-level options, or give the subcommand
+   options `default=argparse.SUPPRESS`.
+4. **Several `config.yaml` settings are not used:** per-model `temperature` and `max_tokens`
+   (the evaluator always uses 0.0 and 256), `engine.request_timeout_sec` (fixed at 240 s),
+   `benchmarks.mbpp.split`, and the HumanEval/GSM8K placeholders. *Suggested fix:* pass
+   `ModelSpec.temperature`/`max_tokens` and the timeout through `run_sweep` to
+   `evaluate_mbpp_model` and `OllamaClient.generate`, and reject unknown keys with a warning.
+5. **Run metadata is not recorded.** The Ollama version, model digests, OS, CPU, harness git
+   commit and MBPP dataset revision were not saved with the results. *Suggested fix:* write a
+   `run_metadata.json` next to each summary CSV using Ollama's `/api/version` and `/api/tags`
+   (which includes the digest), `platform`, `git rev-parse HEAD`, and pin the dataset revision
+   in `load_dataset(..., revision=...)`.
+6. **Truncated replies keep their opening code fence.** If a reply hits the 256-token limit
+   before its closing ```` ``` ````, `extract_python_code` falls back to the prose filter and
+   keeps the ```` ```python ```` line, which is a syntax error. This happened in 3 measured
+   tasks (Fedora `llama3.2:1b-instruct-q4_0`: 1; `qwen2.5-coder:1.5b` on Fedora: 1 and on
+   Windows: 1), all scored as failures; the replies were cut off mid-answer and would likely have
+   failed anyway. *Suggested fix:* also strip an unclosed leading fence.
+7. **Function-name extraction with wrapper calls.** For assertions such as
+   `assert set(f(x)) == ...`, `extract_target_function_name` returns `set` instead of `f`. None
+   of the 50 tasks used is affected (all 50 extracted names are correct); later MBPP tasks are.
+   A strict `xfail` test documents it. *Suggested fix:* skip known built-ins and descend into
+   the wrapper's arguments.
+8. **The sandbox is not isolated** (see above). *Suggested fix:* run each test in a throwaway
+   container or under a separate low-privilege user, with a temporary working directory, no
+   network, and a memory limit; at minimum use `python -I` and `cwd=tempfile.mkdtemp()`.
+9. **Heavy dependencies load on every command.** `e1/__init__.py` imports
+   `e1.perplexity`, which imports PyTorch, so even `e1 --help` loads it, and torch,
+   transformers, notebook, ipykernel, seaborn and matplotlib are all required installs.
+   *Suggested fix:* import `evaluate_wikitext_perplexity` lazily and move those packages to
+   optional extras (`[project.optional-dependencies] perplexity = [...]`, `notebook = [...]`).
+   The trade-off: a much smaller and faster default install, but `uv sync --extra notebook` is
+   then needed for the notebook and charts.
+10. **Throughput is a mean of per-task rates.** Short replies weigh as much as long ones.
+    *Suggested fix:* also report total tokens divided by total generation time.
+11. **Duplicate analysis scripts.** `scripts/analyze_failures.py` and
+    `scripts/categorize_failures.py` duplicate `e1 analyze` / `e1.analysis` and can be removed
+    once nobody depends on them.
 
 ---
 
